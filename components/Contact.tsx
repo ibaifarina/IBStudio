@@ -14,6 +14,8 @@ export function Contact() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: panel, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+  const done = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
   const [plan, setPlan] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
 
@@ -23,9 +25,14 @@ export function Contact() {
     return () => removeEventListener(PLAN_EVENT, on);
   }, []);
 
+  useEffect(() => {
+    if (state === "done") done.current?.scrollIntoView({ block: "center" });
+  }, [state]);
+
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
+    setHeight(e.currentTarget.offsetHeight); // el aviso final ocupa lo mismo y la página no salta
     setState("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -69,9 +76,11 @@ export function Contact() {
 
         <div className={s.card}>
           {state === "done" ? (
-            <div className={s.done} role="status">
-              <h3>Mensaje enviado</h3>
-              <p>Gracias. Te escribo muy pronto con una propuesta.</p>
+            <div className={s.done} style={{ minHeight: height }} role="status">
+              <div ref={done}>
+                <h3>Mensaje enviado</h3>
+                <p>Gracias. Te escribo muy pronto con una propuesta.</p>
+              </div>
             </div>
           ) : (
             <form onSubmit={submit}>

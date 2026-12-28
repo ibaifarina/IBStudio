@@ -42,9 +42,9 @@
 .card form > button:disabled { opacity: 0.6; cursor: progress; }
 .error { color: #b3260c; }
 .error:empty { display: none; }
-.done { min-height: 380px; display: grid; align-content: center; justify-items: center; text-align: center; gap: 14px; }
+.done { display: grid; place-items: center; text-align: center; }
 .done h3 { font-size: clamp(2rem, 3.4vw, 3rem); }
-.done p { color: var(--ink-2); font-size: 1.15rem; }
+.done p { margin-top: 14px; color: var(--ink-2); font-size: 1.15rem; }
 @media (max-width: 1050px) {
   .panel { grid-template-columns: 1fr; }
   .side { display: contents; }
