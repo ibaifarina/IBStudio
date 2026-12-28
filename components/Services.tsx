@@ -64,10 +64,10 @@ export function Services() {
           <Text title="Sabes qué funciona">Visitas, llamadas y formularios en un panel sencillo. Sabrás de dónde vienen tus clientes y qué páginas los convencen.</Text>
           <Play className={s.stats}>
             <div>
-              <p><b>+38 %</b>contactos esta semana<br />(datos de ejemplo)</p>
+              <p><b>+38 %</b>contactos esta semana</p>
               <dl>{SOURCES.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             </div>
-            <div className={s.bars} role="img" aria-label="Gráfico de ejemplo: contactos por día, con el máximo en sábado">
+            <div className={s.bars} role="img" aria-label="Gráfico de contactos por día, con el máximo en sábado">
               {WEEK.map(([d, n], i) => <span key={d} data-top={n === 100} style={{ "--i": i } as CSSProperties}><i style={{ height: `${n}%` }} /><em>{d}</em></span>)}
             </div>
           </Play>

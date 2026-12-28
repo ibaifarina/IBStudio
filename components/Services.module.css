@@ -97,6 +97,13 @@
   .grid { grid-template-columns: minmax(0, 1fr); }
   .card, .wide { grid-column: auto; height: auto; padding: 28px 22px 0; border-radius: 22px; }
   .whatsapp { width: min(92%, 300px); margin-bottom: -210px; }
-  .stats { grid-template-columns: 1fr; gap: 28px; padding: 24px 22px; }
-  .stats > div:first-child { gap: 20px; }
+  .stats { grid-template-columns: 1fr; gap: 18px; padding: 20px 20px 14px; }
+  .stats > div:first-child { gap: 14px; }
+  .stats p { display: flex; align-items: center; gap: 14px; font-size: 0.98rem; line-height: 1.3; }
+  .stats p b { margin: 0; font-size: 2.2rem; }
+  .stats dl { font-size: 0.95rem; }
+  .stats dl div { padding: 6px 0; }
+  .bars { min-height: 0; height: 120px; }
+  .bars i { border-radius: 6px; }
+  .bars em { font-size: 0.9rem; }
 }

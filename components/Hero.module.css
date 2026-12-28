@@ -17,8 +17,11 @@
 @keyframes fade { from { opacity: 0; transform: translateY(14px); } }
 @media (max-width: 700px) {
   .hero { padding: 6px; }
-  .frame { height: calc(100svh - 12px); border-radius: 22px; }
-  .copy { padding-top: 104px; }
+  .frame { height: calc(100svh - 12px); min-height: 650px; border-radius: 22px; }
+  /* Con poca altura (Safari con sus barras) el texto sube y los botones van en fila, para no pisar las tarjetas */
+  .copy { padding: clamp(92px, 40cqh - 168px, 168px) 14px 0; }
+  .ctas { flex-wrap: nowrap; gap: 8px; }
+  .ctas a { height: 50px; padding: 0 clamp(13px, 4.6cqw, 22px); font-size: clamp(0.9rem, 4.1cqw, 1rem); white-space: nowrap; }
   .copy h1 { font-size: min(13cqw, 9cqh); }
   .copy p { max-width: 30ch; }
 }

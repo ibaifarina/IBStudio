@@ -22,10 +22,12 @@
 
 @media (max-width: 899px) {
   .section { padding-inline: 6px; }
-  .stage { gap: 40px; }
+  /* Mismo margen alrededor de las tarjetas; el título se alinea con su texto */
+  .panel { padding: 48px 10px 10px; }
+  .stage { gap: 32px; }
   .stage > * { grid-area: auto; }
-  .head { width: auto; }
+  .head { width: auto; padding: 0 22px; }
   .stairs { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .stairs li, .stairs li:nth-child(n) { height: auto; border-radius: 20px; }
+  .stairs li, .stairs li:nth-child(n) { height: auto; border-radius: 14px; }
   .step { gap: 28px; padding: 22px; }
 }

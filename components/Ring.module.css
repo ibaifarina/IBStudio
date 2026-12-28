@@ -14,8 +14,8 @@
 .ring span[data-edge="r"] { border-radius: 0 16px 16px 0; }
 @keyframes in { from { opacity: 0; } }
 @media (max-width: 700px) {
-  .view { --R: min(225cqw, 125cqh); perspective-origin: 50% 82%; }
-  .ring { top: 82%; }
+  .view { --R: min(225cqw, 125cqh); perspective-origin: 50% calc(74cqh + 62px); }
+  .ring { top: calc(74cqh + 62px); }
 }
 @media (min-width: 701px) and (max-aspect-ratio: 1/1) {
   .view { --R: min(150cqw, 125cqh); perspective-origin: 50% 81%; }
