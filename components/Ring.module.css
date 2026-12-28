@@ -1,0 +1,23 @@
+.view {
+  /* R: radio del cilindro */
+  --R: min(90cqw, 152cqh); --w: calc(var(--R) * 0.0634); --h: calc(var(--R) * 0.354);
+  position: absolute; inset: 0; perspective: calc(var(--R) * 1.06); perspective-origin: 50% 77%;
+  cursor: grab; touch-action: pan-y; user-select: none; animation: in 1.2s 0.25s both;
+}
+.view:active { cursor: grabbing; }
+.ring { position: absolute; left: 50%; top: 77%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.ring span {
+  position: absolute; width: calc(var(--w) + 1.5px); height: var(--h); left: calc(var(--w) / -2); top: calc(var(--h) / -2);
+  transform: rotateY(var(--a)) translateZ(calc(var(--R) * -1)); backface-visibility: hidden; background-repeat: no-repeat;
+}
+.ring span[data-edge="l"] { border-radius: 16px 0 0 16px; }
+.ring span[data-edge="r"] { border-radius: 0 16px 16px 0; }
+@keyframes in { from { opacity: 0; } }
+@media (max-width: 700px) {
+  .view { --R: min(225cqw, 125cqh); perspective-origin: 50% 82%; }
+  .ring { top: 82%; }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .view { --R: min(150cqw, 125cqh); perspective-origin: 50% 81%; }
+  .ring { top: 81%; }
+}

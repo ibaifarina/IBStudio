@@ -1,0 +1,8 @@
+.footer { max-width: var(--wrap); margin: 0 auto; padding: clamp(48px, 6vw, 90px) var(--gut) 26px; }
+.links, .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 40px; }
+.links nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 1.12rem; }
+.footer nav a { padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 5px) / 0 1px no-repeat; transition: background-size 0.4s var(--ease); }
+.footer nav a:hover { background-size: 100% 1px; }
+.word { overflow: hidden; font: 500 min(26.6vw, calc(var(--content) * 0.298))/0.95 var(--display); letter-spacing: -0.045em; text-indent: -0.048em; white-space: nowrap; color: var(--night); margin: clamp(48px, 5vw, 96px) 0 clamp(28px, 2.5vw, 44px); }
+.legal { color: var(--ink-2); }
+.legal nav { display: flex; gap: 22px; }

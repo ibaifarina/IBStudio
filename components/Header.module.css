@@ -1,0 +1,43 @@
+.header { position: fixed; inset: 0 0 auto; z-index: 50; padding: 22px 22px 0; color: #fff; pointer-events: none; }
+.bar {
+  position: relative; z-index: 2; pointer-events: auto;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  max-width: 1500px; margin: 0 auto; padding: 8px 8px 8px 22px; border-radius: 99px;
+  transition: max-width 0.8s var(--ease), background-color 0.4s, color 0.4s, box-shadow 0.4s;
+}
+.header[data-solid="true"] .bar { background: rgb(255 255 255 / 0.92); color: var(--ink); box-shadow: 0 8px 32px rgb(16 19 26 / 0.12); backdrop-filter: blur(20px); }
+.header[data-small="true"] .bar { max-width: 980px; }
+/* Sobre el azul el globo va en blanco; en la barra blanca, en azul */
+.logo { height: 28px; justify-self: start; --globe: #fff; --globe-ink: var(--blue); }
+.header[data-solid="true"]:not([data-open="true"]) .logo { --globe: var(--blue); --globe-ink: #fff; }
+.nav { display: flex; gap: 4px; }
+.nav a { padding: 9px 16px; border-radius: 99px; font-size: 0.98rem; transition: background-color 0.25s; }
+.nav a:hover { background: rgb(255 255 255 / 0.18); }
+.header[data-solid="true"] .nav a:hover { background: var(--mist); }
+.cta { justify-self: end; }
+.header[data-solid="true"] .cta { background: var(--night); color: #fff; }
+.header[data-solid="true"] .cta:hover { background: #2b3242; }
+.burger { display: none; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--ink); justify-self: end; position: relative; }
+.burger b { position: absolute; left: 15px; right: 15px; height: 2px; background: currentColor; top: 20px; transition: transform 0.4s var(--ease); }
+.burger b + b { top: 27px; }
+.header[data-open="true"] .burger b { transform: translateY(3.5px) rotate(45deg); }
+.header[data-open="true"] .burger b + b { transform: translateY(-3.5px) rotate(-45deg); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.menu { display: none; }
+
+@media (max-width: 899px) {
+  .header { padding: 16px 16px 0; }
+  .bar { grid-template-columns: 1fr auto; padding-left: 16px; }
+  .bar .nav, .bar .cta { display: none; }
+  .burger { display: block; }
+  .header[data-open="true"] .bar { background: transparent; color: #fff; box-shadow: none; backdrop-filter: none; }
+  .menu {
+    display: block; position: absolute; inset: 0 0 auto; padding: 104px 28px 40px; color: #fff; border-radius: 0 0 28px 28px;
+    background: var(--blue); transform: translateY(calc(-100% - 40px)); visibility: hidden; pointer-events: auto;
+    transition: transform 0.7s var(--ease), visibility 0s 0.7s;
+  }
+  .header[data-open="true"] .menu { transform: none; visibility: visible; transition: transform 0.7s var(--ease); }
+  .menu nav a { display: block; font: 500 2.5rem/1.28 var(--display); letter-spacing: -0.035em; }
+  .menu p { display: flex; gap: 24px; margin-top: 28px; }
+  .menu p a { padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
+}

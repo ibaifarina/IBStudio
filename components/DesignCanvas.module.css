@@ -1,0 +1,12 @@
+.canvas { display: block; width: 100%; height: auto; overflow: visible; }
+.canvas text { font-family: var(--display); font-weight: 500; }
+.title { font-size: 58px; letter-spacing: -0.045em; fill: var(--ink); }
+.photo { fill: #cddaff; }
+.button { fill: var(--blue); }
+.label { font-size: 21px; fill: #fff; text-anchor: middle; }
+.selection rect { fill: #fff; stroke: #3d7bff; stroke-width: 2; }
+.selection rect:first-child { fill: none; }
+.cursor path { fill: var(--night); stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.cursor rect { fill: var(--night); }
+.cursor text { font-size: 15px; fill: #fff; text-anchor: middle; }
+@media (max-width: 600px) { .cursor { transform: scale(1.5); } }

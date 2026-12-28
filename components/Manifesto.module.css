@@ -1,0 +1,13 @@
+.wrap { padding: clamp(36px, 4.5vw, 72px) var(--gut) var(--sec); }
+.text { max-width: var(--content); margin: 0 auto; font: 500 clamp(2.1rem, 5.2vw, 4.6rem) / 1.08 var(--display); letter-spacing: -0.045em; text-wrap: pretty; }
+.pic { position: relative; display: inline-block; width: 1.75em; height: 0.8em; border-radius: 0.2em; overflow: hidden; vertical-align: -0.07em; }
+.photo { position: absolute; top: 0; left: 50%; width: 1.75em; height: 100%; margin-left: -0.875em; }
+.photo img { object-fit: cover; }
+
+/* Líneas fijas; en `data-measure` el texto fluye con las fotos abiertas para calcularlas */
+.text:not([data-measure]) { white-space: nowrap; }
+.text[data-measure] br { display: none; }
+.text[data-measure] .pic { width: 1.75em !important; margin-right: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .text .pic { width: 1.75em !important; margin-right: 0 !important; opacity: 1 !important; }
+}

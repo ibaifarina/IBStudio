@@ -1,0 +1,61 @@
+.section { padding: 0 10px 10px; }
+.panel {
+  border-radius: var(--frame); color: #fff; padding: clamp(28px, 5vw, 80px) var(--panel);
+  display: grid; grid-template-columns: 1fr minmax(0, 632px); gap: 48px clamp(28px, 4vw, 56px);
+  position: relative; isolation: isolate; overflow: hidden; background: var(--blue);
+}
+/* El mismo cielo del hero. Sobresale del bloque para tener recorrido en el parallax; encima, el azul de marca al 70 % */
+.sky { position: absolute; inset: -14% 0 -25%; z-index: -2; }
+.sky img { object-fit: cover; object-position: 50% 0; }
+.panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blue); opacity: 0.7; }
+.side { display: flex; flex-direction: column; }
+.sub { font-size: clamp(1.1rem, 1.5vw, 1.35rem); margin-top: 20px; }
+.direct { margin-top: auto; padding-top: clamp(32px, 3vw, 48px); }
+.direct > p { max-width: 32ch; font-weight: 500; }
+.direct ul { margin-top: 16px; }
+.direct a { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid rgb(255 255 255 / 0.3); font-size: 1.12rem; transition: padding 0.45s var(--ease); }
+.direct a:hover { padding-left: 12px; }
+.direct span { font-weight: 600; }
+.card { background: #fff; color: var(--ink); border-radius: 26px; padding: clamp(20px, 2.6vw, 34px); }
+.card form { display: grid; gap: 22px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.card label { font-weight: 500; display: grid; gap: 8px; align-content: start; }
+.card small { font-size: 1em; font-weight: 400; color: var(--ink-2); }
+.card :is(input:not([type="radio"], [type="checkbox"]), textarea) {
+  width: 100%; font-weight: 400; background: var(--mist); border: 2px solid transparent; border-radius: 14px; padding: 13px 16px; transition: border-color 0.2s, background-color 0.2s;
+}
+.card :is(input:not([type="radio"], [type="checkbox"]), textarea):focus { outline: none; border-color: var(--blue); background: #fff; }
+.card textarea { resize: vertical; display: block; }
+.card fieldset { border: 0; }
+.card legend { font-weight: 500; margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: block; padding: 10px 16px; border-radius: 99px; background: var(--mist); font-weight: 400; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+.chips span:hover { background: #dfe7f5; }
+.chips input:checked + span { background: var(--ink); color: #fff; }
+.chips input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.card .trap { position: absolute; left: -9999px; width: 1px; }
+.card .consent { grid-template-columns: 22px 1fr; font-weight: 400; gap: 12px; align-items: start; }
+.consent input { width: 22px; height: 22px; accent-color: var(--blue); margin-top: 1px; }
+.card :is(.consent, .error) a { text-decoration: underline; text-underline-offset: 3px; }
+.card form > button { justify-self: start; }
+.card form > button:disabled { opacity: 0.6; cursor: progress; }
+.error { color: #b3260c; }
+.error:empty { display: none; }
+.done { min-height: 380px; display: grid; align-content: center; justify-items: center; text-align: center; gap: 14px; }
+.done h3 { font-size: clamp(2rem, 3.4vw, 3rem); }
+.done p { color: var(--ink-2); font-size: 1.15rem; }
+@media (max-width: 1050px) {
+  .panel { grid-template-columns: 1fr; }
+  .side { display: contents; }
+  .side h2 { margin-bottom: -28px; }
+  .side .sub { margin: 0; }
+  .card { order: 2; }
+  .direct { order: 3; margin: 0; padding: 0; }
+  .panel { padding-top: 48px; }
+  .sky { inset: -14% 0; }
+  .sky img { object-position: 30% 100%; }
+  .panel::before { opacity: 0.78; } /* el contacto directo cae sobre las nubes */
+}
+@media (max-width: 899px) { .section { padding: 0 6px 6px; } }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
